@@ -1,0 +1,12 @@
+# INTENTIONALLY INSECURE FOR SECURITY SCANNER TESTING
+apiVersion: v1
+kind: Service
+metadata:
+  name: vulnshop
+spec:
+  type: LoadBalancer
+  selector:
+    app: vulnshop
+  ports:
+    - port: 80
+      targetPort: 8000

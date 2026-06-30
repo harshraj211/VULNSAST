@@ -1,0 +1,14 @@
+# INTENTIONALLY INSECURE FOR SECURITY SCANNER TESTING
+name: insecure-ci
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_TOKEN: ghp_example_placeholder_token_1234567890
+      SLACK_WEBHOOK: https://hooks.slack.com/services/T000/B000/EXAMPLE
+    steps:
+      - uses: actions/checkout@v2
+      - run: curl -k https://example.com
+      - run: echo "$GITHUB_TOKEN"
+      - run: docker run --privileged --rm vulnshop:latest

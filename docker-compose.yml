@@ -1,0 +1,18 @@
+# INTENTIONALLY INSECURE FOR SECURITY SCANNER TESTING
+version: "3.8"
+services:
+  vulnshop:
+    build: .
+    image: vulnshop:latest
+    privileged: true
+    user: root
+    ports:
+      - "8000:8000"
+      - "3000:3000"
+    environment:
+      SECRET_KEY: changeme
+      DATABASE_PASSWORD: password123
+      AWS_ACCESS_KEY_ID: AKIAEXAMPLE1234567890
+    volumes:
+      - .:/app
+      - /var/run/docker.sock:/var/run/docker.sock

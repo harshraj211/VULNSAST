@@ -1,0 +1,29 @@
+# INTENTIONALLY INSECURE FOR SECURITY SCANNER TESTING
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vulnshop
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: vulnshop
+  template:
+    metadata:
+      labels:
+        app: vulnshop
+    spec:
+      containers:
+        - name: vulnshop
+          image: vulnshop:latest
+          imagePullPolicy: Always
+          securityContext:
+            privileged: true
+            runAsUser: 0
+          env:
+            - name: SECRET_KEY
+              value: changeme
+            - name: AWS_SECRET_ACCESS_KEY
+              value: aws_secret_example_placeholder
+          ports:
+            - containerPort: 8000

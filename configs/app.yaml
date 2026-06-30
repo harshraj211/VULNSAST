@@ -1,0 +1,11 @@
+# INTENTIONALLY INSECURE FOR SECURITY SCANNER TESTING
+debug: true
+secret_key: changeme
+database:
+  password: password123
+  ssl_verify: false
+cors:
+  allow_origins:
+    - "*"
+admin:
+  default_password: admin123
